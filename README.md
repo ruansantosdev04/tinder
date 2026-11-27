@@ -1,7 +1,6 @@
-(https://github.com/user-attachments/files/35520565/descricoes.md)
 <img width="3600" height="2246" alt="capa" src="https://github.com/user-attachments/assets/5d51e6dd-c3c3-4509-aafb-82c0f636711a" />
 <img width="2800" height="1200" alt="fluxo-navegacao" src="https://github.com/user-attachments/assets/ad200510-8df5-44b2-96be-52955b981ebb" />
-# Tinder Clone — Descrições
+# Tinder Clone
 
 ```markdown
 # Tinder Clone 🔥
