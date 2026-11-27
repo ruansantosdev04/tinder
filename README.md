@@ -1,86 +1,28 @@
 <img width="3600" height="2246" alt="capa" src="https://github.com/user-attachments/assets/5d51e6dd-c3c3-4509-aafb-82c0f636711a" />
 <img width="2800" height="1200" alt="fluxo-navegacao" src="https://github.com/user-attachments/assets/ad200510-8df5-44b2-96be-52955b981ebb" />
-# Tinder Clone
 
-```markdown
-# Tinder Clone 🔥
+Esse foi um dos meus primeiros projetos com React Native. A ideia era simples: pegar um app que eu conheço bem, o Tinder, e tentar reproduzir as telas do jeito mais parecido possível, só para treinar a parte visual.
 
-Recriação da interface do Tinder em **React Native + Expo**, focada na parte visual e na navegação entre telas.
+Fiz a tela de entrada com os botões de login, a tela de e-mail e senha, o feed com o card de perfil e os botões de curtir/recusar, a edição de perfil e a parte de matches e mensagens. Nada funciona de verdade por trás, não tem backend nem login real, o foco foi aprender layout com Flexbox, navegação entre telas e como separar as coisas em componentes (o cabeçalho e o rodapé, por exemplo, são reaproveitados em várias telas).
 
-![Capa](./docs/capa.png)
+Apanhei um pouco para posicionar os elementos em cima da foto na Home e para deixar o rodapé igual em todas as telas, mas foi justamente aí que mais aprendi. Também coloquei umas animações simples na entrada com o react-native-animatable, que deixaram o app com uma cara bem mais "de verdade".
 
-## ✨ Telas
+Se eu voltar nesse projeto, quero adicionar o swipe nos cards e conectar com um backend para ter cadastro e matches de verdade.
 
-| Tela | O que tem |
-|------|-----------|
-| **Boas-vindas** | Logo com animação de entrada e botões de login social (Google, Facebook, telefone) |
-| **Login** | Formulário de e-mail e senha com animações `fadeInLeft` / `fadeInUp` |
-| **Home** | Card de perfil com foto, nome, idade, tag de intenção e botões de ação (voltar, recusar, super like, curtir, boost) |
-| **Editar perfil** | Foto de perfil e lista de campos editáveis (interesses, intenção, pronomes, altura, idiomas) montada com `FlatList` |
-| **Chat** | Busca, novos matches, curtidas e lista de mensagens |
+### Tecnologias que usei
 
-## 🧭 Navegação
+- **React Native (0.73) com React 18:** a base do app. Todas as telas são componentes funcionais em JavaScript, montados com os componentes nativos do React Native: `View`, `Text`, `Image`, `ImageBackground` (a foto do card na Home), `TextInput` (formulários e busca), `TouchableOpacity` (todos os botões), `FlatList` (a lista de campos do perfil) e `SafeAreaView`. Toda a estilização foi feita com `StyleSheet` e Flexbox, sem nenhuma biblioteca de UI pronta.
 
-Welcome → Login → Home. A partir da Home, o rodapé leva para **Perfil** e **Chat**, e as duas telas têm botão de voltar.
+- **Expo (SDK 50):** usei para criar e rodar o projeto sem precisar configurar Android Studio ou Xcode. Testei direto no celular pelo app Expo Go, e o `expo-status-bar` controla a barra de status.
 
-![Fluxo](./docs/fluxo-navegacao.png)
+- **React Navigation (Native Stack):** cuida da navegação entre as 5 telas. Criei um `Routes.js` com o `createNativeStackNavigator`, escondi o cabeçalho padrão em todas as telas (para usar o meu próprio) e uso o hook `useNavigation` nos botões para trocar de tela.
 
-## 🛠️ Tecnologias
+- **react-native-animatable:** as animações de entrada. O logo aparece girando (`flipInY`) na tela inicial, e os formulários sobem (`fadeInUp`) ou entram pela lateral (`fadeInLeft`), com um pequeno atraso entre eles.
 
-- React Native 0.73 + Expo SDK 50
-- React Navigation (Native Stack)
-- react-native-animatable
-- react-native-vector-icons
-- react-native-web (também roda no navegador)
+- **react-native-vector-icons:** todos os ícones do app. Misturei vários pacotes para chegar perto do visual original: Fontisto (a chama do Tinder), Ionicons (coração, estrela, X e raio na Home), AntDesign (setas, Google e Facebook), FontAwesome (chat e usuário), MaterialCommunityIcons, SimpleLineIcons e Entypo.
 
-## ▶️ Como rodar
+- **React Native Web + React DOM:** permitem que o mesmo código rode no navegador com `npm run web`, além de Android e iOS.
 
-    npm install
-    npm start        # abre o Expo (use o app Expo Go no celular)
-    npm run web      # roda no navegador
+- **Babel:** configuração padrão do Expo (`babel-preset-expo`) para compilar o JavaScript.
 
-## 📁 Estrutura
-
-    ├── App.js              # NavigationContainer
-    ├── Routes.js           # Stack com as 5 telas
-    ├── Components/
-    │   ├── Cabecalho.js    # header com logo
-    │   └── Rodape.js       # barra de navegação inferior
-    └── pages/
-        ├── Welcome.js
-        ├── Login.js
-        ├── Home.js
-        ├── Perfil.js
-        └── Chat.js
-
-> Projeto de estudo: só interface, sem backend nem autenticação real.
-```
-
----
-
-**Tinder Clone — App mobile em React Native**
-
-Recriei a interface do Tinder para praticar desenvolvimento mobile com React Native e Expo. O app tem 5 telas: boas-vindas com login social, login, feed de perfis, edição de perfil e área de matches/mensagens. A navegação usa React Navigation (stack) com uma barra inferior reutilizável. As animações de entrada são feitas com react-native-animatable. Componentizei o cabeçalho e o rodapé, montei listas dinâmicas com `FlatList` e trabalhei bastante a estilização com `StyleSheet` e Flexbox. O mesmo código roda em Android, iOS e no navegador.
-
-**Stack:** React Native · Expo · React Navigation · JavaScript
-
----
-
-Mais um projeto de estudo concluído! 📱🔥
-
-Recriei a interface do Tinder com **React Native + Expo** para praticar desenvolvimento mobile:
-✅ 5 telas: boas-vindas, login, feed de perfis, edição de perfil e chat
-✅ Navegação com React Navigation
-✅ Animações com react-native-animatable
-✅ Componentes reutilizáveis e layout com Flexbox
-✅ Roda em Android, iOS e web
-
-O próximo passo é dar vida a ele: swipe nos cards, autenticação e backend real.
-
-Código no GitHub: github.com/ruansantosdev04/tinder
-
-#ReactNative #Expo #JavaScript #MobileDevelopment #Frontend
-
----
-
-Clone da interface do Tinder em React Native + Expo, com 5 telas, navegação em stack e animações.
+Na organização, separei as telas na pasta `pages/` e os componentes reaproveitados (cabeçalho e rodapé) em `Components/`. As imagens dos perfis e o logo ficam em `assets/`.
